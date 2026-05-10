@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐 - 妈妈，我爱你</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+        }
+
+        /* 背景花瓣 */
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8e53);
+            border-radius: 50% 0 50% 50%;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        /* 主卡片 */
+        .card {
+            position: relative;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 头像区域 */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #ff8e53);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 28px;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b9d, #ff8e53);
+            border-radius: 2px;
+        }
+
+        /* 日期 */
+        .date {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* 祝福语 */
+        .message {
+            background: linear-gradient(135deg, #fff0f5, #fff5e6);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .message::before {
+            content: '💕';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 24px;
+        }
+
+        .message::after {
+            content: '💕';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            font-size: 24px;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        /* 爱心动画 */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: heartFloat 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 底部装饰 */
+        .footer {
+            margin-top: 30px;
+            color: #ff6b9d;
+            font-size: 14px;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 礼物盒 */
+        .gift-box {
+            width: 60px;
+            height: 60px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gift-box::before {
+            content: '🎁';
+            font-size: 60px;
+        }
+
+        .gift-box:hover {
+            animation: none;
+            transform: scale(1.2);
+        }
+
+        /* 隐藏的惊喜内容 */
+        .surprise {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff0f5, #fff5e6);
+            border-radius: 20px;
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .surprise.show {
+            display: block;
+        }
+
+        .surprise p {
+            color: #ff6b9d;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .surprise ul {
+            text-align: left;
+            color: #666;
+            line-height: 2;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 飘落的花瓣 -->
+    <div class="petals"></div>
+
+    <div class="card">
+        <div class="avatar">👩👧</div>
+        <h1>母亲节快乐</h1>
+        <div class="date">2026年5月10日</div>
+        
+        <div class="message">
+            亲爱的妈妈：<br><br>
+            感谢您用无尽的爱和关怀，<br>
+            陪伴我走过每一个春夏秋冬。<br>
+            您的怀抱是我最温暖的港湾，<br>
+            您的笑容是我最美的风景。<br><br>
+            今天，我想对您说：<br>
+            <strong style="color: #ff6b9d;">妈妈，我爱您！</strong>
+        </div>
+
+        <div class="gift-box" id="giftBox">
+            <div class="gift-icon"></div>
+        </div>
+
+        <div class="surprise" id="surprise">
+            <p>🎈 给妈妈的小惊喜 🎈</p>
+            <ul>
+                <li>💐 一束您最喜欢的康乃馨</li>
+                <li>🍰 一块甜甜的蛋糕</li>
+                <li>💆 一次放松的按摩</li>
+                <li>📸 一张我们的全家福</li>
+                <li>❤️ 我永远的爱与陪伴</li>
+            </ul>
+        </div>
+
+        <button class="btn" id="loveBtn">点击送出爱心</button>
+        
+        <div class="footer">
+            来自您最爱的宝贝 ❤️
+        </div>
+    </div>
+
+    <script>
+        // 创建飘落的花瓣
+        function createPetals() {
+            const petalsContainer = document.querySelector('.petals');
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDelay = Math.random() * 10 + 's';
+                petal.style.animationDuration = (8 + Math.random() * 4) + 's';
+                petal.style.width = (15 + Math.random() * 15) + 'px';
+                petal.style.height = petal.style.width;
+                petalsContainer.appendChild(petal);
+            }
+        }
+
+        // 创建爱心动画
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        // 点击按钮发射爱心
+        document.getElementById('loveBtn').addEventListener('click', function(e) {
+            const rect = e.target.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top;
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const offsetX = (Math.random() - 0.5) * 100;
+                    const offsetY = Math.random() * 50;
+                    createHeart(x + offsetX, y - offsetY);
+                }, i * 100);
+            }
+        });
+
+        // 点击礼物盒显示惊喜
+        document.getElementById('giftBox').addEventListener('click', function() {
+            const surprise = document.getElementById('surprise');
+            surprise.classList.toggle('show');
+        });
+
+        // 页面加载完成后创建花瓣
+        window.addEventListener('load', createPetals);
+    </script>
+</body>
+</html>
